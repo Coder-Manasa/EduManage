@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and institutional role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "teacher", "student"]
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted marker document granting institutional administrator access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "grantedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student academic and administrative record.",
+      "type": "object",
+      "properties": {
+        "studentCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": ["Grade 9", "Grade 10", "Grade 11", "Grade 12", "Year 1", "Year 2", "Year 3", "Year 4"]
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "enrollmentStatus": {
+          "type": "string",
+          "enum": ["active", "probation", "graduated", "withdrawn"]
+        },
+        "guardianName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "gpa": {
+          "type": "number"
+        },
+        "userUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentCode", "fullName", "email", "gradeLevel", "section", "enrollmentStatus", "guardianName", "gpa", "userUid", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty member directory record.",
+      "type": "object",
+      "properties": {
+        "employeeCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "specialization": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "on_leave", "inactive"]
+        },
+        "assignedClasses": {
+          "type": "number"
+        },
+        "userUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["employeeCode", "fullName", "email", "department", "specialization", "status", "assignedClasses", "userUid", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic course and classroom schedule catalog (non-PII).",
+      "type": "object",
+      "properties": {
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": ["Grade 9", "Grade 10", "Grade 11", "Grade 12", "Year 1", "Year 2", "Year 3", "Year 4"]
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "schedule": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "credits": {
+          "type": "number"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["courseCode", "title", "department", "gradeLevel", "section", "teacherName", "room", "schedule", "credits", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance record linked to an enrolled student.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": ["Grade 9", "Grade 10", "Grade 11", "Grade 12", "Year 1", "Year 2", "Year 3", "Year 4"]
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["present", "absent", "late", "excused"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "recordedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "studentName", "studentUid", "gradeLevel", "section", "date", "status", "note", "recordedBy", "createdAt", "updatedAt"]
+    },
+    "ExamRecord": {
+      "title": "ExamRecord",
+      "description": "Student examination result and publication status.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "term": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "score": {
+          "type": "number"
+        },
+        "maxScore": {
+          "type": "number"
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "D", "F"]
+        },
+        "examDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"]
+        },
+        "recordedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "studentName", "studentUid", "subject", "examTitle", "term", "score", "maxScore", "grade", "examDate", "status", "recordedBy", "createdAt", "updatedAt"]
+    },
+    "FeeInvoice": {
+      "title": "FeeInvoice",
+      "description": "Tuition or institutional fee invoice linked to a student.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 28,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "studentUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "category": {
+          "type": "string",
+          "enum": ["tuition", "library", "lab", "transport", "exam", "hostel"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "dueDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid", "overdue", "waived"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["invoiceNumber", "studentId", "studentName", "studentUid", "category", "amount", "dueDate", "status", "notes", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MetaSentinel": {
+      "title": "MetaSentinel",
+      "description": "One-time institutional initialization marker.",
+      "type": "object",
+      "properties": {
+        "initialized": {
+          "type": "boolean"
+        },
+        "initializedBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["initialized", "initializedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles with role assignments."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted administrator marker documents."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled student directory and academic standing."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Faculty member directory."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Academic course catalog and classroom schedules."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily student attendance logs."
+    },
+    "/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamRecord" },
+      "description": "Examination scores, grades, and publication states."
+    },
+    "/fees/{invoiceId}": {
+      "schema": { "$ref": "#/entities/FeeInvoice" },
+      "description": "Tuition and institutional fee ledger."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/MetaSentinel" },
+      "description": "Initialization sentinel documents."
+    }
+  }
+}

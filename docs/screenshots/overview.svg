@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#0C1829"/>
+      <stop offset="60%" stop-color="#132642"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <filter id="softCard" x="-3%" y="-6%" width="106%" height="118%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="760" fill="#F3F5F9"/>
+
+  <!-- Midnight Navy Sidebar -->
+  <rect width="248" height="760" fill="#0C1829"/>
+  <rect x="24" y="22" width="28" height="28" rx="7" fill="#1D4ED8"/>
+  <path d="M31 32.5L38 29L45 32.5L38 36L31 32.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M33.5 35V39.5C33.5 40.6 35.5 41.8 38 41.8C40.5 41.8 42.5 40.6 42.5 39.5V35" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="64" y="42" font-size="17" font-weight="700" fill="#FFFFFF">EduManage</text>
+  <line x1="0" y1="70" x2="248" y2="70" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Nav items -->
+  <text x="26" y="102" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.6">Workspace</text>
+  <rect x="14" y="112" width="220" height="40" rx="8" fill="#1D4ED8"/>
+  <text x="48" y="137" font-size="13.5" font-weight="600" fill="#FFFFFF">Overview</text>
+
+  <text x="26" y="182" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.6">Academics</text>
+  <text x="48" y="214" font-size="13.5" fill="#CBD5E1">Students</text>
+  <text x="48" y="252" font-size="13.5" fill="#CBD5E1">Faculty</text>
+  <text x="48" y="290" font-size="13.5" fill="#CBD5E1">Courses</text>
+  <text x="48" y="328" font-size="13.5" fill="#CBD5E1">Attendance</text>
+  <text x="48" y="366" font-size="13.5" fill="#CBD5E1">Examinations</text>
+
+  <text x="26" y="416" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.6">Administration</text>
+  <text x="48" y="448" font-size="13.5" fill="#CBD5E1">Fees &amp; Ledger</text>
+  <text x="48" y="486" font-size="13.5" fill="#CBD5E1">Roles &amp; Access</text>
+
+  <!-- Sidebar icons (simple crisp glyphs) -->
+  <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="26" y="125" width="14" height="14" rx="2.5" stroke="#FFFFFF"/>
+    <circle cx="33" cy="209" r="5" stroke="#7C8FA6"/>
+    <circle cx="33" cy="247" r="5" stroke="#7C8FA6"/>
+    <rect x="26" y="278" width="14" height="14" rx="2" stroke="#7C8FA6"/>
+    <rect x="26" y="316" width="14" height="14" rx="2" stroke="#7C8FA6"/>
+    <path d="M27 355h12M27 361h12M27 367h8" stroke="#7C8FA6"/>
+    <rect x="26" y="436" width="14" height="12" rx="2" stroke="#7C8FA6"/>
+    <path d="M33 472l6 3v5c0 3.5-2.6 5.8-6 7-3.4-1.2-6-3.5-6-7v-5l6-3z" stroke="#7C8FA6"/>
+  </g>
+
+  <!-- Sidebar user footer -->
+  <line x1="0" y1="654" x2="248" y2="654" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle cx="38" cy="686" r="17" fill="#1D4ED8" fill-opacity="0.32" stroke="#60A5FA" stroke-opacity="0.3"/>
+  <text x="38" y="690" text-anchor="middle" font-size="11.5" font-weight="600" fill="#BFDBFE">MK</text>
+  <text x="66" y="683" font-size="13" font-weight="600" fill="#FFFFFF">Institution Admin</text>
+  <text x="66" y="700" font-size="11" fill="#94A3B8">Administrator</text>
+  <rect x="18" y="714" width="212" height="30" rx="7" fill="#FFFFFF" fill-opacity="0.06"/>
+  <text x="124" y="733" text-anchor="middle" font-size="11.5" font-weight="500" fill="#CBD5E1">Sign out</text>
+
+  <!-- Top bar -->
+  <rect x="248" y="0" width="1032" height="70" fill="#FFFFFF"/>
+  <line x1="248" y1="70" x2="1280" y2="70" stroke="#E2E8F0"/>
+  <text x="282" y="34" font-size="14" fill="#64748B">Administration</text>
+  <text x="386" y="34" font-size="14" fill="#CBD5E1">/</text>
+  <text x="400" y="34" font-size="14" font-weight="600" fill="#0F172A">Overview</text>
+  <text x="282" y="53" font-size="11.5" fill="#64748B">Institutional summary &amp; live activity</text>
+  <rect x="1208" y="18" width="36" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <path d="M1226 28a7 7 0 1 1-6.4 4.2" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Editorial Hero Banner -->
+  <g filter="url(#softCard)">
+    <rect x="282" y="96" width="964" height="186" rx="16" fill="url(#heroBg)"/>
+  </g>
+  <rect x="850" y="96" width="396" height="186" rx="16" fill="#FFFFFF" fill-opacity="0.04"/>
+  <text x="322" y="138" font-size="12" font-weight="500" fill="#BFDBFE">Institutional Command  ·  Fall Term 2026</text>
+  <text x="322" y="176" font-size="30" font-weight="700" fill="#FFFFFF" letter-spacing="-0.6">Good to see you, Admin</text>
+  <text x="322" y="204" font-size="13.5" fill="#CBD5E1">Track student standing, faculty assignments, daily attendance health,</text>
+  <text x="322" y="224" font-size="13.5" fill="#CBD5E1">published exam transcripts, and tuition collections from one record.</text>
+  <rect x="322" y="238" width="138" height="30" rx="7" fill="#1D4ED8"/>
+  <text x="391" y="257" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Manage students →</text>
+
+  <line x1="922" y1="154" x2="922" y2="232" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="954" y="192" font-size="24" font-weight="600" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace">248</text>
+  <text x="954" y="212" font-size="11.5" fill="#CBD5E1">Students</text>
+  <text x="1050" y="192" font-size="24" font-weight="600" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace">18</text>
+  <text x="1050" y="212" font-size="11.5" fill="#CBD5E1">Courses</text>
+  <text x="1136" y="192" font-size="24" font-weight="600" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace">96%</text>
+  <text x="1136" y="212" font-size="11.5" fill="#CBD5E1">Attendance</text>
+
+  <!-- 4 KPI cards -->
+  <g filter="url(#softCard)">
+    <rect x="282" y="308" width="226" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="528" y="308" width="226" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="774" y="308" width="226" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="1020" y="308" width="226" height="132" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  </g>
+
+  <!-- Card 1 -->
+  <text x="304" y="338" font-size="12" font-weight="500" fill="#64748B">Active Students</text>
+  <text x="304" y="374" font-size="29" font-weight="700" fill="#0F172A">236</text>
+  <rect x="452" y="324" width="38" height="38" rx="10" fill="#EFF6FF"/>
+  <circle cx="471" cy="343" r="7" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+  <rect x="304" y="396" width="182" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="304" y="396" width="173" height="6" rx="3" fill="#1D4ED8"/>
+  <text x="304" y="422" font-size="11.5" fill="#64748B">95% of 248 enrolled active</text>
+
+  <!-- Card 2 -->
+  <text x="550" y="338" font-size="12" font-weight="500" fill="#64748B">Courses Offered</text>
+  <text x="550" y="374" font-size="29" font-weight="700" fill="#0F172A">18</text>
+  <rect x="698" y="324" width="38" height="38" rx="10" fill="#F1F5F9"/>
+  <rect x="709" y="335" width="16" height="16" rx="3" fill="none" stroke="#0F172A" stroke-width="1.8"/>
+  <rect x="550" y="396" width="182" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="550" y="396" width="136" height="6" rx="3" fill="#0F172A"/>
+  <text x="550" y="422" font-size="11.5" fill="#64748B">14 faculty members assigned</text>
+
+  <!-- Card 3 -->
+  <text x="796" y="338" font-size="12" font-weight="500" fill="#64748B">Attendance Rate</text>
+  <text x="796" y="374" font-size="29" font-weight="700" fill="#0F172A">96%</text>
+  <rect x="944" y="324" width="38" height="38" rx="10" fill="#ECFDF5"/>
+  <path d="M956 343l4.5 4.5 9-9" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="796" y="396" width="182" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="796" y="396" width="175" height="6" rx="3" fill="#15803D"/>
+  <text x="796" y="422" font-size="11.5" fill="#64748B">1,240 total attendance entries</text>
+
+  <!-- Card 4 -->
+  <text x="1042" y="338" font-size="12" font-weight="500" fill="#64748B">Outstanding Fees</text>
+  <text x="1042" y="374" font-size="29" font-weight="700" fill="#0F172A">$11,500</text>
+  <rect x="1190" y="324" width="38" height="38" rx="10" fill="#FFFBEB"/>
+  <rect x="1201" y="336" width="16" height="14" rx="2" fill="none" stroke="#B45309" stroke-width="1.8"/>
+  <rect x="1042" y="396" width="182" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="1042" y="396" width="146" height="6" rx="3" fill="#D97706"/>
+  <text x="1042" y="422" font-size="11.5" fill="#64748B">$48,600 collected (81%)</text>
+
+  <!-- Analytical row -->
+  <g filter="url(#softCard)">
+    <rect x="282" y="466" width="394" height="266" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="698" y="466" width="548" height="266" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  </g>
+
+  <!-- Left chart: Attendance Breakdown -->
+  <text x="308" y="500" font-size="15.5" font-weight="600" fill="#0F172A">Attendance Breakdown</text>
+  <text x="308" y="518" font-size="11.5" fill="#64748B">Distribution across logged sessions</text>
+  <text x="648" y="500" text-anchor="end" font-size="11.5" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">124 logs</text>
+
+  <line x1="316" y1="548" x2="646" y2="548" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+  <line x1="316" y1="590" x2="646" y2="590" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+  <line x1="316" y1="632" x2="646" y2="632" stroke="#E2E8F0"/>
+  <rect x="336" y="544" width="44" height="88" rx="6" fill="#15803D"/>
+  <rect x="418" y="596" width="44" height="36" rx="6" fill="#D97706"/>
+  <rect x="500" y="614" width="44" height="18" rx="6" fill="#64748B"/>
+  <rect x="582" y="620" width="44" height="12" rx="6" fill="#DC2626"/>
+  <text x="358" y="652" text-anchor="middle" font-size="11" fill="#64748B">Present</text>
+  <text x="440" y="652" text-anchor="middle" font-size="11" fill="#64748B">Late</text>
+  <text x="522" y="652" text-anchor="middle" font-size="11" fill="#64748B">Excused</text>
+  <text x="604" y="652" text-anchor="middle" font-size="11" fill="#64748B">Absent</text>
+
+  <line x1="308" y1="668" x2="650" y2="668" stroke="#F1F5F9"/>
+  <text x="358" y="694" text-anchor="middle" font-size="14" font-weight="600" fill="#15803D" font-family="ui-monospace, SFMono-Regular, monospace">98</text>
+  <text x="358" y="710" text-anchor="middle" font-size="10.5" fill="#64748B">Present</text>
+  <text x="440" y="694" text-anchor="middle" font-size="14" font-weight="600" fill="#D97706" font-family="ui-monospace, SFMono-Regular, monospace">14</text>
+  <text x="440" y="710" text-anchor="middle" font-size="10.5" fill="#64748B">Late</text>
+  <text x="522" y="694" text-anchor="middle" font-size="14" font-weight="600" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">7</text>
+  <text x="522" y="710" text-anchor="middle" font-size="10.5" fill="#64748B">Excused</text>
+  <text x="604" y="694" text-anchor="middle" font-size="14" font-weight="600" fill="#DC2626" font-family="ui-monospace, SFMono-Regular, monospace">5</text>
+  <text x="604" y="710" text-anchor="middle" font-size="10.5" fill="#64748B">Absent</text>
+
+  <!-- Right list: Recent Examinations -->
+  <text x="724" y="500" font-size="15.5" font-weight="600" fill="#0F172A">Recent Examinations</text>
+  <text x="724" y="518" font-size="11.5" fill="#64748B">Latest assessment scores and publication state</text>
+  <text x="1218" y="500" text-anchor="end" font-size="12" font-weight="600" fill="#1D4ED8">View all ↗</text>
+
+  <!-- Row 1 -->
+  <circle cx="742" cy="560" r="16" fill="#E0E7FF"/>
+  <text x="742" y="564" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">ML</text>
+  <text x="772" y="556" font-size="13.5" font-weight="600" fill="#0F172A">Maya Lin</text>
+  <text x="772" y="573" font-size="11.5" fill="#64748B">Calculus &amp; Linear Systems  ·  Midterm</text>
+  <rect x="1008" y="557" width="84" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="1008" y="557" width="76" height="6" rx="3" fill="#1D4ED8"/>
+  <text x="1104" y="564" font-size="11.5" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace">91%</text>
+  <text x="1152" y="564" font-size="13.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">A</text>
+  <text x="1218" y="564" text-anchor="end" font-size="11.5" font-weight="600" fill="#15803D">Published</text>
+  <line x1="724" y1="588" x2="1220" y2="588" stroke="#F1F5F9"/>
+
+  <!-- Row 2 -->
+  <circle cx="742" cy="616" r="16" fill="#DCFCE7"/>
+  <text x="742" y="620" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">DO</text>
+  <text x="772" y="612" font-size="13.5" font-weight="600" fill="#0F172A">Daniel Okafor</text>
+  <text x="772" y="629" font-size="11.5" fill="#64748B">Data Structures  ·  Midterm Assessment</text>
+  <rect x="1008" y="613" width="84" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="1008" y="613" width="71" height="6" rx="3" fill="#1D4ED8"/>
+  <text x="1104" y="620" font-size="11.5" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace">85%</text>
+  <text x="1152" y="620" font-size="13.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">A-</text>
+  <text x="1218" y="620" text-anchor="end" font-size="11.5" font-weight="600" fill="#15803D">Published</text>
+  <line x1="724" y1="644" x2="1220" y2="644" stroke="#F1F5F9"/>
+
+  <!-- Row 3 -->
+  <circle cx="742" cy="672" r="16" fill="#FEF3C7"/>
+  <text x="742" y="676" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">SN</text>
+  <text x="772" y="668" font-size="13.5" font-weight="600" fill="#0F172A">Sofia Navarro</text>
+  <text x="772" y="685" font-size="11.5" fill="#64748B">Organic Chemistry  ·  Lab Practical</text>
+  <rect x="1008" y="669" width="84" height="6" rx="3" fill="#F1F5F9"/>
+  <rect x="1008" y="669" width="66" height="6" rx="3" fill="#1D4ED8"/>
+  <text x="1104" y="676" font-size="11.5" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace">79%</text>
+  <text x="1152" y="676" font-size="13.5" font-weight="700" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">B+</text>
+  <text x="1218" y="676" text-anchor="end" font-size="11.5" font-weight="600" fill="#B45309">Draft</text>
+</svg>

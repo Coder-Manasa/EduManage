@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="card" x="-3%" y="-5%" width="106%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="680" fill="#F3F5F9"/>
+
+  <!-- Sidebar -->
+  <rect width="248" height="680" fill="#0C1829"/>
+  <rect x="24" y="22" width="28" height="28" rx="7" fill="#1D4ED8"/>
+  <path d="M31 32.5L38 29L45 32.5L38 36L31 32.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M33.5 35V39.5C33.5 40.6 35.5 41.8 38 41.8C40.5 41.8 42.5 40.6 42.5 39.5V35" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="64" y="42" font-size="17" font-weight="700" fill="#FFFFFF">EduManage</text>
+  <line x1="0" y1="70" x2="248" y2="70" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <text x="26" y="102" font-size="10.5" font-weight="600" fill="#64748B">Workspace</text>
+  <text x="48" y="134" font-size="13.5" fill="#CBD5E1">Overview</text>
+  <text x="26" y="176" font-size="10.5" font-weight="600" fill="#64748B">Academics</text>
+  <text x="48" y="208" font-size="13.5" fill="#CBD5E1">Students</text>
+  <text x="48" y="246" font-size="13.5" fill="#CBD5E1">Faculty</text>
+  <text x="48" y="284" font-size="13.5" fill="#CBD5E1">Courses</text>
+  <text x="48" y="322" font-size="13.5" fill="#CBD5E1">Attendance</text>
+  <text x="48" y="360" font-size="13.5" fill="#CBD5E1">Examinations</text>
+  <text x="26" y="408" font-size="10.5" font-weight="600" fill="#64748B">Administration</text>
+  <rect x="14" y="418" width="220" height="40" rx="8" fill="#1D4ED8"/>
+  <text x="48" y="443" font-size="13.5" font-weight="600" fill="#FFFFFF">Fees &amp; Ledger</text>
+  <text x="48" y="482" font-size="13.5" fill="#CBD5E1">Roles &amp; Access</text>
+
+  <!-- Top bar -->
+  <rect x="248" y="0" width="1032" height="70" fill="#FFFFFF"/>
+  <line x1="248" y1="70" x2="1280" y2="70" stroke="#E2E8F0"/>
+  <text x="282" y="34" font-size="14" fill="#64748B">Administration</text>
+  <text x="386" y="34" font-size="14" fill="#CBD5E1">/</text>
+  <text x="400" y="34" font-size="14" font-weight="600" fill="#0F172A">Fees &amp; Ledger</text>
+  <text x="282" y="53" font-size="11.5" fill="#64748B">Tuition billing and collections</text>
+  <rect x="1128" y="18" width="118" height="34" rx="8" fill="#1D4ED8"/>
+  <text x="1187" y="39" text-anchor="middle" font-size="12" font-weight="600" fill="#FFFFFF">Issue invoice</text>
+
+  <!-- Collection Summary Card -->
+  <g filter="url(#card)">
+    <rect x="282" y="98" width="964" height="140" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  </g>
+  <text x="312" y="132" font-size="12" font-weight="500" fill="#64748B">Collected</text>
+  <text x="312" y="166" font-size="28" font-weight="700" fill="#15803D">$48,600</text>
+  <text x="312" y="186" font-size="11.5" fill="#64748B">81% of total billed</text>
+
+  <line x1="600" y1="122" x2="600" y2="190" stroke="#E2E8F0"/>
+  <text x="630" y="132" font-size="12" font-weight="500" fill="#64748B">Pending</text>
+  <text x="630" y="166" font-size="28" font-weight="700" fill="#B45309">$9,400</text>
+  <text x="630" y="186" font-size="11.5" fill="#64748B">16% of total billed</text>
+
+  <line x1="918" y1="122" x2="918" y2="190" stroke="#E2E8F0"/>
+  <text x="948" y="132" font-size="12" font-weight="500" fill="#64748B">Overdue</text>
+  <text x="948" y="166" font-size="28" font-weight="700" fill="#B91C1C">$2,100</text>
+  <text x="948" y="186" font-size="11.5" fill="#64748B">3% of total billed</text>
+
+  <!-- Stacked progress bar -->
+  <rect x="312" y="206" width="904" height="10" rx="5" fill="#F1F5F9"/>
+  <rect x="312" y="206" width="732" height="10" rx="5" fill="#15803D"/>
+  <rect x="1044" y="206" width="144" height="10" fill="#D97706"/>
+  <rect x="1188" y="206" width="28" height="10" rx="5" fill="#DC2626"/>
+
+  <!-- Filters -->
+  <rect x="282" y="264" width="268" height="38" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="312" y="288" font-size="12.5" fill="#94A3B8">Search invoice or student...</text>
+  <rect x="564" y="264" width="332" height="38" rx="8" fill="#E2E8F0" fill-opacity="0.7"/>
+  <rect x="568" y="268" width="44" height="30" rx="6" fill="#FFFFFF"/>
+  <text x="590" y="287" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">All</text>
+  <text x="646" y="287" text-anchor="middle" font-size="12" fill="#64748B">Pending</text>
+  <text x="708" y="287" text-anchor="middle" font-size="12" fill="#64748B">Paid</text>
+  <text x="774" y="287" text-anchor="middle" font-size="12" fill="#64748B">Overdue</text>
+  <text x="850" y="287" text-anchor="middle" font-size="12" fill="#64748B">Waived</text>
+
+  <!-- Ledger Table -->
+  <g filter="url(#card)">
+    <rect x="282" y="324" width="964" height="314" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+  </g>
+  <rect x="282" y="324" width="964" height="44" rx="14" fill="#F8FAFC"/>
+  <line x1="282" y1="368" x2="1246" y2="368" stroke="#E2E8F0"/>
+  <text x="308" y="351" font-size="11.5" font-weight="600" fill="#64748B">Invoice</text>
+  <text x="470" y="351" font-size="11.5" font-weight="600" fill="#64748B">Student</text>
+  <text x="700" y="351" font-size="11.5" font-weight="600" fill="#64748B">Category</text>
+  <text x="824" y="351" font-size="11.5" font-weight="600" fill="#64748B">Due Date</text>
+  <text x="984" y="351" text-anchor="end" font-size="11.5" font-weight="600" fill="#64748B">Amount</text>
+  <text x="1032" y="351" font-size="11.5" font-weight="600" fill="#64748B">Status</text>
+  <text x="1218" y="351" text-anchor="end" font-size="11.5" font-weight="600" fill="#64748B">Actions</text>
+
+  <!-- Row 1 -->
+  <text x="308" y="408" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">INV-2026-1001</text>
+  <circle cx="486" cy="404" r="15" fill="#DCFCE7"/>
+  <text x="486" y="408" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">DO</text>
+  <text x="514" y="408" font-size="13.5" font-weight="600" fill="#0F172A">Daniel Okafor</text>
+  <text x="700" y="408" font-size="12.5" fill="#475569">Tuition</text>
+  <text x="824" y="408" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">2026-12-28</text>
+  <text x="984" y="408" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">$4,200</text>
+  <text x="1032" y="408" font-size="12" font-weight="600" fill="#B45309">Pending</text>
+  <text x="1218" y="408" text-anchor="end" font-size="12" font-weight="600" fill="#15803D">Mark paid</text>
+  <line x1="282" y1="434" x2="1246" y2="434" stroke="#F1F5F9"/>
+
+  <!-- Row 2 -->
+  <text x="308" y="472" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">INV-2026-1002</text>
+  <circle cx="486" cy="468" r="15" fill="#E0E7FF"/>
+  <text x="486" y="472" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">ML</text>
+  <text x="514" y="472" font-size="13.5" font-weight="600" fill="#0F172A">Maya Lin</text>
+  <text x="700" y="472" font-size="12.5" fill="#475569">Tuition</text>
+  <text x="824" y="472" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">2026-12-15</text>
+  <text x="984" y="472" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">$4,200</text>
+  <text x="1032" y="472" font-size="12" font-weight="600" fill="#15803D">Paid</text>
+  <text x="1218" y="472" text-anchor="end" font-size="12" fill="#64748B">Edit  ·  Del</text>
+  <line x1="282" y1="498" x2="1246" y2="498" stroke="#F1F5F9"/>
+
+  <!-- Row 3 -->
+  <text x="308" y="536" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">INV-2026-1003</text>
+  <circle cx="486" cy="532" r="15" fill="#FEF3C7"/>
+  <text x="486" y="536" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">AP</text>
+  <text x="514" y="536" font-size="13.5" font-weight="600" fill="#0F172A">Arjun Patel</text>
+  <text x="700" y="536" font-size="12.5" fill="#475569">Lab</text>
+  <text x="824" y="536" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">2026-11-30</text>
+  <text x="984" y="536" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">$350</text>
+  <text x="1032" y="536" font-size="12" font-weight="600" fill="#B91C1C">Overdue</text>
+  <text x="1218" y="536" text-anchor="end" font-size="12" font-weight="600" fill="#15803D">Mark paid</text>
+  <line x1="282" y1="562" x2="1246" y2="562" stroke="#F1F5F9"/>
+
+  <!-- Row 4 -->
+  <text x="308" y="600" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">INV-2026-1004</text>
+  <circle cx="486" cy="596" r="15" fill="#DBEAFE"/>
+  <text x="486" y="600" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">SN</text>
+  <text x="514" y="600" font-size="13.5" font-weight="600" fill="#0F172A">Sofia Navarro</text>
+  <text x="700" y="600" font-size="12.5" fill="#475569">Library</text>
+  <text x="824" y="600" font-size="12" fill="#64748B" font-family="ui-monospace, SFMono-Regular, monospace">2026-12-20</text>
+  <text x="984" y="600" text-anchor="end" font-size="12.5" font-weight="600" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, monospace">$180</text>
+  <text x="1032" y="600" font-size="12" font-weight="600" fill="#64748B">Waived</text>
+  <text x="1218" y="600" text-anchor="end" font-size="12" fill="#64748B">Edit  ·  Del</text>
+</svg>

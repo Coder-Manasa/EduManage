@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F9FC"/>
+      <stop offset="100%" stop-color="#EEF2F8"/>
+    </linearGradient>
+    <linearGradient id="heroCard" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="55%" stop-color="#0F223D"/>
+      <stop offset="100%" stop-color="#0C1829"/>
+    </linearGradient>
+    <linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0C1829" stop-opacity="0.05"/>
+      <stop offset="60%" stop-color="#0C1829" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0C1829" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0C1829" flood-opacity="0.16"/>
+    </filter>
+    <filter id="btnShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <clipPath id="rightClip">
+      <rect x="664" y="28" width="588" height="664" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="720" fill="url(#bg)"/>
+
+  <!-- Left brand header -->
+  <rect x="68" y="42" width="32" height="32" rx="8" fill="#0C1829"/>
+  <path d="M75.5 54L84 49.5L92.5 54L84 58.5L75.5 54Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M78.5 56.5V62C78.5 63.3 81 64.5 84 64.5C87 64.5 89.5 63.3 89.5 62V56.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="112" y="64" font-size="20" font-weight="700" fill="#0F172A" letter-spacing="-0.3">EduManage</text>
+  <text x="415" y="63" font-size="12" fill="#64748B">Academic Operations Platform</text>
+
+  <!-- Hero copy -->
+  <text x="68" y="196" font-size="48" font-weight="700" fill="#0F172A" letter-spacing="-1.2">Quiet precision for</text>
+  <text x="68" y="250" font-size="48" font-weight="700" fill="#0F172A" letter-spacing="-1.2">every academic record.</text>
+
+  <text x="68" y="294" font-size="15" fill="#475569">Replace paper registers and fragmented sheets with one unified</text>
+  <text x="68" y="318" font-size="15" fill="#475569">workspace for student enrollment, faculty scheduling, daily</text>
+  <text x="68" y="342" font-size="15" fill="#475569">attendance, examination publishing, and tuition ledgers.</text>
+
+  <!-- Google CTA button -->
+  <g filter="url(#btnShadow)">
+    <rect x="68" y="376" width="272" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <circle cx="98" cy="401" r="9" fill="#4285F4"/>
+  <path d="M98 401h8.8a8.9 8.9 0 0 1-8.8 9 9 9 0 0 1-8.6-6.3" fill="#34A853"/>
+  <path d="M89.4 403.7a9 9 0 0 1 0-5.4" fill="none" stroke="#FBBC05" stroke-width="3.2"/>
+  <path d="M90.8 394.6A9 9 0 0 1 104 394" fill="none" stroke="#EA4335" stroke-width="3.2"/>
+  <text x="120" y="406" font-size="14" font-weight="600" fill="#0F172A">Continue with Google</text>
+  <path d="M308 401h12m0 0-4-4m4 4-4 4" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Editorial role list -->
+  <line x1="68" y1="458" x2="588" y2="458" stroke="#E2E8F0"/>
+  <text x="68" y="490" font-size="12" font-weight="600" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, monospace">01.</text>
+  <text x="104" y="490" font-size="14" font-weight="600" fill="#0F172A">Administrator Console</text>
+  <text x="104" y="510" font-size="12" fill="#64748B">Oversee enrollments, faculty directories, courses, billing, and role access.</text>
+
+  <line x1="68" y1="530" x2="588" y2="530" stroke="#E2E8F0" stroke-opacity="0.7"/>
+  <text x="68" y="558" font-size="12" font-weight="600" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, monospace">02.</text>
+  <text x="104" y="558" font-size="14" font-weight="600" fill="#0F172A">Faculty Workspace</text>
+  <text x="104" y="578" font-size="12" fill="#64748B">Track cohorts, log daily attendance, and draft examination scores.</text>
+
+  <line x1="68" y1="598" x2="588" y2="598" stroke="#E2E8F0" stroke-opacity="0.7"/>
+  <text x="68" y="626" font-size="12" font-weight="600" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, monospace">03.</text>
+  <text x="104" y="626" font-size="14" font-weight="600" fill="#0F172A">Student Portal</text>
+  <text x="104" y="646" font-size="12" fill="#64748B">Review personal attendance, published exam transcripts, and invoices.</text>
+
+  <text x="68" y="690" font-size="11.5" fill="#64748B">EduManage  ·  Centralized Academic Records</text>
+
+  <!-- Right architectural showcase panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="664" y="28" width="588" height="664" rx="20" fill="url(#heroCard)"/>
+  </g>
+  <g clip-path="url(#rightClip)">
+    <!-- Stylized sunlit atrium columns -->
+    <rect x="664" y="28" width="588" height="664" fill="#1A3252"/>
+    <rect x="970" y="28" width="282" height="520" fill="#5D84B3" fill-opacity="0.32"/>
+    <line x1="970" y1="28" x2="970" y2="560" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="2"/>
+    <line x1="1065" y1="28" x2="1065" y2="560" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="1160" y1="28" x2="1160" y2="560" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="970" y1="180" x2="1252" y2="180" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="2"/>
+    <line x1="970" y1="320" x2="1252" y2="320" stroke="#93C5FD" stroke-opacity="0.18" stroke-width="2"/>
+    <!-- Architectural wall blocks -->
+    <rect x="664" y="28" width="150" height="664" fill="#D4CFC5" fill-opacity="0.14"/>
+    <rect x="814" y="130" width="156" height="220" fill="#C49A6C" fill-opacity="0.18"/>
+    <rect x="814" y="380" width="156" height="170" fill="#C49A6C" fill-opacity="0.14"/>
+    <!-- Soft diagonal sunlight beam -->
+    <polygon points="970,28 1252,28 1040,692 730,692" fill="#FFFFFF" fill-opacity="0.06"/>
+    <!-- Reading desks silhouette -->
+    <rect x="740" y="458" width="180" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.15"/>
+    <rect x="960" y="458" width="180" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.12"/>
+    <!-- Gradient scrim -->
+    <rect x="664" y="28" width="588" height="664" fill="url(#scrim)"/>
+  </g>
+
+  <!-- Right overlay caption -->
+  <text x="712" y="476" font-size="12" fill="#BFDBFE" font-weight="500">Central Library Atrium  ·  Fall Term 2026</text>
+  <text x="712" y="514" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="-0.4">Enrollment, attendance,</text>
+  <text x="712" y="548" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="-0.4">examinations, and tuition —</text>
+  <text x="712" y="582" font-size="26" font-weight="600" fill="#FFFFFF" letter-spacing="-0.4">unified in one record.</text>
+
+  <line x1="712" y1="608" x2="1136" y2="608" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="712" y="638" font-size="22" font-weight="600" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace">3</text>
+  <text x="712" y="656" font-size="11.5" fill="#CBD5E1">Role portals</text>
+  <text x="860" y="638" font-size="22" font-weight="600" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace">6</text>
+  <text x="860" y="656" font-size="11.5" fill="#CBD5E1">Core modules</text>
+  <text x="1008" y="638" font-size="22" font-weight="600" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, monospace">1</text>
+  <text x="1008" y="656" font-size="11.5" fill="#CBD5E1">Unified ledger</text>
+</svg>
