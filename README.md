@@ -4,8 +4,9 @@
 
 ![React](https://img.shields.io/badge/React-19-0F172A?style=flat-square&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-1D4ED8?style=flat-square&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express-15803D?style=flat-square&logo=nodedotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma_6-336791?style=flat-square&logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-0EA5E9?style=flat-square&logo=tailwindcss&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Auth_%26_Firestore-F59E0B?style=flat-square&logo=firebase&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
 
 ---
@@ -73,13 +74,14 @@ The application ships with bespoke architectural campus photography bundled unde
 ## Technology Stack
 
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4
+- **Backend API:** Node.js, Express, Zod validation, Firebase Admin SDK (token verification)
+- **Database & ORM:** PostgreSQL with Prisma ORM v6 (`prisma/schema.prisma`) — with automatic Cloud Firestore fallback when `DATABASE_URL` is not yet configured
 - **Data Visualization & Icons:** Recharts, Lucide React
 - **Authentication:** Firebase Authentication (Google Sign-In via `signInWithPopup`)
-- **Database & Persistence:** Cloud Firestore (configured via `firebase-applet-config.json`)
 - **Security Tooling:** ESLint + `@firebase/eslint-plugin-security-rules`
 - **Typography:** Plus Jakarta Sans (display), DM Sans (body), IBM Plex Mono (tabular metrics & codes)
 
-> **Note on Persistence:** This implementation uses **Firebase Firestore** and **Firebase Authentication** out of the box rather than PostgreSQL/Prisma. You can migrate the data service layer in `src/lib/dataService.ts` to a Node.js/PostgreSQL API if your deployment requires a relational database.
+> **Stack Note:** This workspace runs **React + Vite** with a **Node.js/Express** backend on port `3000` (rather than Next.js) while implementing the full **Node.js • PostgreSQL • Prisma** data layer.
 
 ---
 
@@ -103,6 +105,17 @@ Always review and tailor `firestore.rules` to your institution's policies before
 ```text
 ├── docs/
 │   └── screenshots/          # Vector UI previews embedded in this README
+├── prisma/
+│   └── schema.prisma         # PostgreSQL schema & enums for Prisma 6
+├── server/
+│   ├── lib/
+│   │   ├── firebase-admin.ts # Server-side ID token verification
+│   │   └── prisma.ts         # Lazy Prisma client & DATABASE_URL detection
+│   ├── middleware/
+│   │   └── auth.ts           # requirePostgres, requireAuth, requireRole
+│   └── routes/
+│       └── api.ts            # Zod-validated REST endpoints for all modules
+├── server.ts                 # Express entry point (API + Vite/static SPA)
 ├── src/
 │   ├── assets/images/        # Bundled campus architectural photography
 │   ├── components/
@@ -111,7 +124,7 @@ Always review and tailor `firestore.rules` to your institution's policies before
 │   │   ├── AuthLanding.tsx   # Split-screen Google sign-in landing
 │   │   ├── BrandAndAvatar.tsx# EduManage SVG mark & initials avatars
 │   │   ├── CoursesView.tsx   # Academic catalog grid
-│   │   ├── ErrorBoundary.tsx # Structured Firestore error boundary
+│   │   ├── ErrorBoundary.tsx # Structured error boundary
 │   │   ├── ExamsView.tsx     # Grading & draft/publish workflow
 │   │   ├── FeesView.tsx      # Tuition ledger & collection ratio bar
 │   │   ├── Modal.tsx         # Accessible flat modal dialog
@@ -124,7 +137,8 @@ Always review and tailor `firestore.rules` to your institution's policies before
 │   ├── context/
 │   │   └── AuthContext.tsx   # Firebase Auth listener & role profile sync
 │   ├── lib/
-│   │   ├── dataService.ts    # Typed Firestore CRUD & guarded sample seed
+│   │   ├── apiClient.ts      # Health check & Bearer-authenticated fetch helper
+│   │   ├── dataService.ts    # Dual-mode CRUD (PostgreSQL API / Firestore fallback)
 │   │   ├── firebase.ts       # Firebase init, connection probe & error logger
 │   │   └── validation.ts     # Shared regexes, limits, grade & CSV helpers
 │   ├── types/
@@ -132,6 +146,7 @@ Always review and tailor `firestore.rules` to your institution's policies before
 │   ├── App.tsx               # Workspace shell & role-based routing
 │   ├── index.css             # Tailwind v4 theme tokens & motion rules
 │   └── main.tsx              # Application entry point
+├── .env.example              # Environment variable template (including DATABASE_URL)
 ├── eslint.config.js          # ESLint flat config for security rules
 ├── firebase-blueprint.json   # Data model & collection path blueprint
 ├── firebase-applet-config.json
@@ -150,6 +165,17 @@ Always review and tailor `firestore.rules` to your institution's policies before
 - Node.js 20+ (or Bun)
 - A Firebase project with **Google Sign-In** and **Cloud Firestore** enabled
 
+### Connecting PostgreSQL (with Prisma)
+
+1. **Create a PostgreSQL database** using Neon, Supabase, Railway, or a local Postgres instance and copy its connection URI (`postgresql://USER:PASSWORD@HOST:5432/DBNAME?sslmode=require`).
+2. **Set `DATABASE_URL`** in your environment secrets (or in a local `.env` file modeled after `.env.example`).
+3. **Push the Prisma schema** once to create all tables and indexes:
+   ```bash
+   npx prisma generate
+   npm run db:push
+   ```
+4. **Restart the server:** EduManage detects `DATABASE_URL` via `/api/health` and automatically routes all reads, writes, role updates, and seeding through Express + Prisma + PostgreSQL.
+
 ### Local Setup
 
 1. **Install dependencies:**
@@ -157,21 +183,27 @@ Always review and tailor `firestore.rules` to your institution's policies before
    npm install
    ```
 
-2. **Configure Firebase:**
-   Ensure `firebase-applet-config.json` in the project root contains your Firebase project's web configuration and explicit `firestoreDatabaseId`.
+2. **Configure environment & auth:**
+   Copy `.env.example` to `.env`, add your `DATABASE_URL` (optional if testing with the Firestore fallback), and ensure `firebase-applet-config.json` contains your Firebase web configuration for Google Sign-In.
 
-3. **Review and lint security rules:**
+3. **Generate Prisma client & push schema (when using PostgreSQL):**
+   ```bash
+   npm run prisma:generate
+   npm run db:push
+   ```
+
+4. **Review and lint security rules:**
    ```bash
    npx eslint firestore.rules
    ```
 
-4. **Start the development server:**
+5. **Start the development server:**
    ```bash
    npm run dev
    ```
    Open `http://localhost:3000` in your browser.
 
-5. **Type-check and build for production:**
+6. **Type-check and build for production:**
    ```bash
    npm run lint
    npm run build

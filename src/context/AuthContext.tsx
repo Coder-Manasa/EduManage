@@ -10,6 +10,7 @@ import {
   signInWithGoogle,
 } from '../lib/firebase.ts';
 import { BOOTSTRAPPED_ADMIN_EMAIL, clipString, LIMITS } from '../lib/validation.ts';
+import { authApiFetch, isPostgresBackendActive } from '../lib/apiClient.ts';
 import type { UserProfile, UserRole } from '../types/edumanage.ts';
 
 interface AuthContextValue {
@@ -28,6 +29,11 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 async function syncUserProfile(user: User): Promise<UserProfile> {
+  if (await isPostgresBackendActive()) {
+    const res = await authApiFetch<{ user: Omit<UserProfile, 'id'> & { id: string } }>('/api/me');
+    return res.user;
+  }
+
   const userRef = doc(db, 'users', user.uid);
   const email = user.email ?? '';
   const isBootAdmin = Boolean(

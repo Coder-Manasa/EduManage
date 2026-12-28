@@ -13,6 +13,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from './firebase.ts';
+import { authApiFetch, isPostgresBackendActive } from './apiClient.ts';
 import {
   clipString,
   computeLetterGrade,
@@ -48,6 +49,10 @@ function mapDocs<T extends { id: string }>(
 }
 
 export async function loadInstitutionData(role: UserRole, uid: string): Promise<InstitutionData> {
+  if (await isPostgresBackendActive()) {
+    return authApiFetch<InstitutionData>('/api/dashboard');
+  }
+
   const result: InstitutionData = {
     students: [],
     teachers: [],
@@ -148,19 +153,30 @@ export interface StudentInput {
 }
 
 export async function createStudent(input: StudentInput, adminUid: string): Promise<string> {
+  const payload = {
+    studentCode: normalizeCode(input.studentCode, LIMITS.STUDENT_CODE_MAX),
+    fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
+    email: clipString(input.email, LIMITS.EMAIL_MAX),
+    gradeLevel: input.gradeLevel,
+    section: clipString(input.section, LIMITS.SECTION_MAX),
+    enrollmentStatus: input.enrollmentStatus,
+    guardianName: clipString(input.guardianName, LIMITS.GUARDIAN_MAX),
+    gpa: Math.min(4, Math.max(0, Number(input.gpa) || 0)),
+    userUid: clipString(input.userUid, LIMITS.ID_MAX),
+  };
+  if (await isPostgresBackendActive()) {
+    const created = await authApiFetch<{ id: string }>('/api/students', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return created.id;
+  }
+
   const id = generateSafeId('stu');
   const path = `students/${id}`;
   try {
     await setDoc(doc(db, 'students', id), {
-      studentCode: normalizeCode(input.studentCode, LIMITS.STUDENT_CODE_MAX),
-      fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
-      email: clipString(input.email, LIMITS.EMAIL_MAX),
-      gradeLevel: input.gradeLevel,
-      section: clipString(input.section, LIMITS.SECTION_MAX),
-      enrollmentStatus: input.enrollmentStatus,
-      guardianName: clipString(input.guardianName, LIMITS.GUARDIAN_MAX),
-      gpa: Math.min(4, Math.max(0, Number(input.gpa) || 0)),
-      userUid: clipString(input.userUid, LIMITS.ID_MAX),
+      ...payload,
       createdBy: adminUid,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -172,18 +188,29 @@ export async function createStudent(input: StudentInput, adminUid: string): Prom
 }
 
 export async function updateStudent(id: string, input: StudentInput): Promise<void> {
+  const payload = {
+    studentCode: normalizeCode(input.studentCode, LIMITS.STUDENT_CODE_MAX),
+    fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
+    email: clipString(input.email, LIMITS.EMAIL_MAX),
+    gradeLevel: input.gradeLevel,
+    section: clipString(input.section, LIMITS.SECTION_MAX),
+    enrollmentStatus: input.enrollmentStatus,
+    guardianName: clipString(input.guardianName, LIMITS.GUARDIAN_MAX),
+    gpa: Math.min(4, Math.max(0, Number(input.gpa) || 0)),
+    userUid: clipString(input.userUid, LIMITS.ID_MAX),
+  };
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/students/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
   const path = `students/${id}`;
   try {
     await updateDoc(doc(db, 'students', id), {
-      studentCode: normalizeCode(input.studentCode, LIMITS.STUDENT_CODE_MAX),
-      fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
-      email: clipString(input.email, LIMITS.EMAIL_MAX),
-      gradeLevel: input.gradeLevel,
-      section: clipString(input.section, LIMITS.SECTION_MAX),
-      enrollmentStatus: input.enrollmentStatus,
-      guardianName: clipString(input.guardianName, LIMITS.GUARDIAN_MAX),
-      gpa: Math.min(4, Math.max(0, Number(input.gpa) || 0)),
-      userUid: clipString(input.userUid, LIMITS.ID_MAX),
+      ...payload,
       updatedAt: serverTimestamp(),
     });
   } catch (err) {
@@ -192,6 +219,13 @@ export async function updateStudent(id: string, input: StudentInput): Promise<vo
 }
 
 export async function deleteStudent(id: string): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/students/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    return;
+  }
+
   const path = `students/${id}`;
   try {
     await deleteDoc(doc(db, 'students', id));
@@ -213,21 +247,32 @@ export interface TeacherInput {
 }
 
 export async function createTeacher(input: TeacherInput, adminUid: string): Promise<string> {
+  const payload = {
+    employeeCode: normalizeCode(input.employeeCode, LIMITS.EMPLOYEE_CODE_MAX),
+    fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
+    email: clipString(input.email, LIMITS.EMAIL_MAX),
+    department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
+    specialization: clipString(input.specialization, LIMITS.SPECIALIZATION_MAX),
+    status: input.status,
+    assignedClasses: Math.min(
+      LIMITS.ASSIGNED_CLASSES_MAX,
+      Math.max(0, Math.round(Number(input.assignedClasses) || 0)),
+    ),
+    userUid: clipString(input.userUid, LIMITS.ID_MAX),
+  };
+  if (await isPostgresBackendActive()) {
+    const created = await authApiFetch<{ id: string }>('/api/teachers', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return created.id;
+  }
+
   const id = generateSafeId('tea');
   const path = `teachers/${id}`;
   try {
     await setDoc(doc(db, 'teachers', id), {
-      employeeCode: normalizeCode(input.employeeCode, LIMITS.EMPLOYEE_CODE_MAX),
-      fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
-      email: clipString(input.email, LIMITS.EMAIL_MAX),
-      department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
-      specialization: clipString(input.specialization, LIMITS.SPECIALIZATION_MAX),
-      status: input.status,
-      assignedClasses: Math.min(
-        LIMITS.ASSIGNED_CLASSES_MAX,
-        Math.max(0, Math.round(Number(input.assignedClasses) || 0)),
-      ),
-      userUid: clipString(input.userUid, LIMITS.ID_MAX),
+      ...payload,
       createdBy: adminUid,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -239,20 +284,31 @@ export async function createTeacher(input: TeacherInput, adminUid: string): Prom
 }
 
 export async function updateTeacher(id: string, input: TeacherInput): Promise<void> {
+  const payload = {
+    employeeCode: normalizeCode(input.employeeCode, LIMITS.EMPLOYEE_CODE_MAX),
+    fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
+    email: clipString(input.email, LIMITS.EMAIL_MAX),
+    department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
+    specialization: clipString(input.specialization, LIMITS.SPECIALIZATION_MAX),
+    status: input.status,
+    assignedClasses: Math.min(
+      LIMITS.ASSIGNED_CLASSES_MAX,
+      Math.max(0, Math.round(Number(input.assignedClasses) || 0)),
+    ),
+    userUid: clipString(input.userUid, LIMITS.ID_MAX),
+  };
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/teachers/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
   const path = `teachers/${id}`;
   try {
     await updateDoc(doc(db, 'teachers', id), {
-      employeeCode: normalizeCode(input.employeeCode, LIMITS.EMPLOYEE_CODE_MAX),
-      fullName: clipString(input.fullName, LIMITS.FULL_NAME_MAX),
-      email: clipString(input.email, LIMITS.EMAIL_MAX),
-      department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
-      specialization: clipString(input.specialization, LIMITS.SPECIALIZATION_MAX),
-      status: input.status,
-      assignedClasses: Math.min(
-        LIMITS.ASSIGNED_CLASSES_MAX,
-        Math.max(0, Math.round(Number(input.assignedClasses) || 0)),
-      ),
-      userUid: clipString(input.userUid, LIMITS.ID_MAX),
+      ...payload,
       updatedAt: serverTimestamp(),
     });
   } catch (err) {
@@ -261,6 +317,13 @@ export async function updateTeacher(id: string, input: TeacherInput): Promise<vo
 }
 
 export async function deleteTeacher(id: string): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/teachers/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    return;
+  }
+
   const path = `teachers/${id}`;
   try {
     await deleteDoc(doc(db, 'teachers', id));
@@ -283,19 +346,30 @@ export interface CourseInput {
 }
 
 export async function createCourse(input: CourseInput, staffUid: string): Promise<string> {
+  const payload = {
+    courseCode: normalizeCode(input.courseCode, LIMITS.COURSE_CODE_MAX),
+    title: clipString(input.title, LIMITS.FULL_NAME_MAX),
+    department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
+    gradeLevel: input.gradeLevel,
+    section: clipString(input.section, LIMITS.SECTION_MAX),
+    teacherName: clipString(input.teacherName, LIMITS.FULL_NAME_MAX),
+    room: clipString(input.room, LIMITS.ROOM_MAX),
+    schedule: clipString(input.schedule, LIMITS.SCHEDULE_MAX),
+    credits: Math.min(LIMITS.CREDITS_MAX, Math.max(0.5, Number(input.credits) || 1)),
+  };
+  if (await isPostgresBackendActive()) {
+    const created = await authApiFetch<{ id: string }>('/api/courses', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return created.id;
+  }
+
   const id = generateSafeId('crs');
   const path = `courses/${id}`;
   try {
     await setDoc(doc(db, 'courses', id), {
-      courseCode: normalizeCode(input.courseCode, LIMITS.COURSE_CODE_MAX),
-      title: clipString(input.title, LIMITS.FULL_NAME_MAX),
-      department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
-      gradeLevel: input.gradeLevel,
-      section: clipString(input.section, LIMITS.SECTION_MAX),
-      teacherName: clipString(input.teacherName, LIMITS.FULL_NAME_MAX),
-      room: clipString(input.room, LIMITS.ROOM_MAX),
-      schedule: clipString(input.schedule, LIMITS.SCHEDULE_MAX),
-      credits: Math.min(LIMITS.CREDITS_MAX, Math.max(0.5, Number(input.credits) || 1)),
+      ...payload,
       createdBy: staffUid,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -307,18 +381,29 @@ export async function createCourse(input: CourseInput, staffUid: string): Promis
 }
 
 export async function updateCourse(id: string, input: CourseInput): Promise<void> {
+  const payload = {
+    courseCode: normalizeCode(input.courseCode, LIMITS.COURSE_CODE_MAX),
+    title: clipString(input.title, LIMITS.FULL_NAME_MAX),
+    department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
+    gradeLevel: input.gradeLevel,
+    section: clipString(input.section, LIMITS.SECTION_MAX),
+    teacherName: clipString(input.teacherName, LIMITS.FULL_NAME_MAX),
+    room: clipString(input.room, LIMITS.ROOM_MAX),
+    schedule: clipString(input.schedule, LIMITS.SCHEDULE_MAX),
+    credits: Math.min(LIMITS.CREDITS_MAX, Math.max(0.5, Number(input.credits) || 1)),
+  };
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/courses/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
   const path = `courses/${id}`;
   try {
     await updateDoc(doc(db, 'courses', id), {
-      courseCode: normalizeCode(input.courseCode, LIMITS.COURSE_CODE_MAX),
-      title: clipString(input.title, LIMITS.FULL_NAME_MAX),
-      department: clipString(input.department, LIMITS.DEPARTMENT_MAX),
-      gradeLevel: input.gradeLevel,
-      section: clipString(input.section, LIMITS.SECTION_MAX),
-      teacherName: clipString(input.teacherName, LIMITS.FULL_NAME_MAX),
-      room: clipString(input.room, LIMITS.ROOM_MAX),
-      schedule: clipString(input.schedule, LIMITS.SCHEDULE_MAX),
-      credits: Math.min(LIMITS.CREDITS_MAX, Math.max(0.5, Number(input.credits) || 1)),
+      ...payload,
       updatedAt: serverTimestamp(),
     });
   } catch (err) {
@@ -327,6 +412,13 @@ export async function updateCourse(id: string, input: CourseInput): Promise<void
 }
 
 export async function deleteCourse(id: string): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/courses/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    return;
+  }
+
   const path = `courses/${id}`;
   try {
     await deleteDoc(doc(db, 'courses', id));
@@ -344,6 +436,20 @@ export interface AttendanceInput {
 }
 
 export async function createAttendance(input: AttendanceInput, staffUid: string): Promise<string> {
+  const note = clipString(input.note, LIMITS.NOTE_MAX);
+  if (await isPostgresBackendActive()) {
+    const created = await authApiFetch<{ id: string }>('/api/attendance', {
+      method: 'POST',
+      body: JSON.stringify({
+        studentId: input.student.id,
+        date: input.date,
+        status: input.status,
+        note,
+      }),
+    });
+    return created.id;
+  }
+
   const id = generateSafeId('att');
   const path = `attendance/${id}`;
   try {
@@ -355,7 +461,7 @@ export async function createAttendance(input: AttendanceInput, staffUid: string)
       section: clipString(input.student.section, LIMITS.SECTION_MAX),
       date: input.date,
       status: input.status,
-      note: clipString(input.note, LIMITS.NOTE_MAX),
+      note,
       recordedBy: staffUid,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -370,12 +476,23 @@ export async function updateAttendance(
   id: string,
   updates: { status: AttendanceStatus; note: string; date: string },
 ): Promise<void> {
+  const payload = {
+    status: updates.status,
+    note: clipString(updates.note, LIMITS.NOTE_MAX),
+    date: updates.date,
+  };
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/attendance/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
   const path = `attendance/${id}`;
   try {
     await updateDoc(doc(db, 'attendance', id), {
-      status: updates.status,
-      note: clipString(updates.note, LIMITS.NOTE_MAX),
-      date: updates.date,
+      ...payload,
       updatedAt: serverTimestamp(),
     });
   } catch (err) {
@@ -384,6 +501,13 @@ export async function updateAttendance(
 }
 
 export async function deleteAttendance(id: string): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/attendance/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    return;
+  }
+
   const path = `attendance/${id}`;
   try {
     await deleteDoc(doc(db, 'attendance', id));
@@ -406,24 +530,35 @@ export interface ExamInput {
 }
 
 export async function createExam(input: ExamInput, staffUid: string): Promise<string> {
-  const id = generateSafeId('exm');
-  const path = `exams/${id}`;
   const maxScore = Math.min(LIMITS.MAX_SCORE_MAX, Math.max(1, Number(input.maxScore) || 100));
   const score = Math.min(maxScore, Math.max(0, Number(input.score) || 0));
   const grade = input.grade ?? computeLetterGrade(score, maxScore);
+  const payload = {
+    subject: clipString(input.subject, LIMITS.SUBJECT_MAX),
+    examTitle: clipString(input.examTitle, LIMITS.EXAM_TITLE_MAX),
+    term: clipString(input.term, LIMITS.TERM_MAX),
+    score,
+    maxScore,
+    grade,
+    examDate: input.examDate,
+    status: input.status,
+  };
+  if (await isPostgresBackendActive()) {
+    const created = await authApiFetch<{ id: string }>('/api/exams', {
+      method: 'POST',
+      body: JSON.stringify({ studentId: input.student.id, ...payload }),
+    });
+    return created.id;
+  }
+
+  const id = generateSafeId('exm');
+  const path = `exams/${id}`;
   try {
     await setDoc(doc(db, 'exams', id), {
       studentId: input.student.id,
       studentName: clipString(input.student.fullName, LIMITS.FULL_NAME_MAX),
       studentUid: clipString(input.student.userUid, LIMITS.ID_MAX),
-      subject: clipString(input.subject, LIMITS.SUBJECT_MAX),
-      examTitle: clipString(input.examTitle, LIMITS.EXAM_TITLE_MAX),
-      term: clipString(input.term, LIMITS.TERM_MAX),
-      score,
-      maxScore,
-      grade,
-      examDate: input.examDate,
-      status: input.status,
+      ...payload,
       recordedBy: staffUid,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -447,20 +582,31 @@ export async function updateExam(
     status: ExamStatus;
   },
 ): Promise<void> {
-  const path = `exams/${id}`;
   const maxScore = Math.min(LIMITS.MAX_SCORE_MAX, Math.max(1, Number(input.maxScore) || 100));
   const score = Math.min(maxScore, Math.max(0, Number(input.score) || 0));
   const grade = input.grade ?? computeLetterGrade(score, maxScore);
+  const payload = {
+    subject: clipString(input.subject, LIMITS.SUBJECT_MAX),
+    examTitle: clipString(input.examTitle, LIMITS.EXAM_TITLE_MAX),
+    term: clipString(input.term, LIMITS.TERM_MAX),
+    score,
+    maxScore,
+    grade,
+    examDate: input.examDate,
+    status: input.status,
+  };
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/exams/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
+  const path = `exams/${id}`;
   try {
     await updateDoc(doc(db, 'exams', id), {
-      subject: clipString(input.subject, LIMITS.SUBJECT_MAX),
-      examTitle: clipString(input.examTitle, LIMITS.EXAM_TITLE_MAX),
-      term: clipString(input.term, LIMITS.TERM_MAX),
-      score,
-      maxScore,
-      grade,
-      examDate: input.examDate,
-      status: input.status,
+      ...payload,
       updatedAt: serverTimestamp(),
     });
   } catch (err) {
@@ -469,6 +615,13 @@ export async function updateExam(
 }
 
 export async function deleteExam(id: string): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/exams/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    return;
+  }
+
   const path = `exams/${id}`;
   try {
     await deleteDoc(doc(db, 'exams', id));
@@ -489,19 +642,35 @@ export interface FeeInput {
 }
 
 export async function createFee(input: FeeInput, adminUid: string): Promise<string> {
+  const invoiceNumber = normalizeCode(input.invoiceNumber, LIMITS.INVOICE_NUMBER_MAX);
+  const payload = {
+    category: input.category,
+    amount: Math.min(LIMITS.FEE_MAX, Math.max(1, Number(input.amount) || 1)),
+    dueDate: input.dueDate,
+    status: input.status,
+    notes: clipString(input.notes, LIMITS.NOTE_MAX),
+  };
+  if (await isPostgresBackendActive()) {
+    const created = await authApiFetch<{ id: string }>('/api/fees', {
+      method: 'POST',
+      body: JSON.stringify({
+        invoiceNumber,
+        studentId: input.student.id,
+        ...payload,
+      }),
+    });
+    return created.id;
+  }
+
   const id = generateSafeId('fee');
   const path = `fees/${id}`;
   try {
     await setDoc(doc(db, 'fees', id), {
-      invoiceNumber: normalizeCode(input.invoiceNumber, LIMITS.INVOICE_NUMBER_MAX),
+      invoiceNumber,
       studentId: input.student.id,
       studentName: clipString(input.student.fullName, LIMITS.FULL_NAME_MAX),
       studentUid: clipString(input.student.userUid, LIMITS.ID_MAX),
-      category: input.category,
-      amount: Math.min(LIMITS.FEE_MAX, Math.max(1, Number(input.amount) || 1)),
-      dueDate: input.dueDate,
-      status: input.status,
-      notes: clipString(input.notes, LIMITS.NOTE_MAX),
+      ...payload,
       createdBy: adminUid,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -522,14 +691,25 @@ export async function updateFee(
     notes: string;
   },
 ): Promise<void> {
+  const payload = {
+    category: input.category,
+    amount: Math.min(LIMITS.FEE_MAX, Math.max(1, Number(input.amount) || 1)),
+    dueDate: input.dueDate,
+    status: input.status,
+    notes: clipString(input.notes, LIMITS.NOTE_MAX),
+  };
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/fees/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    });
+    return;
+  }
+
   const path = `fees/${id}`;
   try {
     await updateDoc(doc(db, 'fees', id), {
-      category: input.category,
-      amount: Math.min(LIMITS.FEE_MAX, Math.max(1, Number(input.amount) || 1)),
-      dueDate: input.dueDate,
-      status: input.status,
-      notes: clipString(input.notes, LIMITS.NOTE_MAX),
+      ...payload,
       updatedAt: serverTimestamp(),
     });
   } catch (err) {
@@ -538,6 +718,13 @@ export async function updateFee(
 }
 
 export async function deleteFee(id: string): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/fees/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+    return;
+  }
+
   const path = `fees/${id}`;
   try {
     await deleteDoc(doc(db, 'fees', id));
@@ -553,6 +740,14 @@ export async function updateUserRole(
   granterUid: string,
   isBootstrappedAdminUser: boolean,
 ): Promise<void> {
+  if (await isPostgresBackendActive()) {
+    await authApiFetch(`/api/users/${encodeURIComponent(targetUser.uid)}/role`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role: newRole }),
+    });
+    return;
+  }
+
   const path = `users/${targetUser.uid}`;
   try {
     const batch = writeBatch(db);
@@ -578,6 +773,13 @@ export async function updateUserRole(
 
 // ---------- Guarded One-Time Sample Seed (<= 10 documents total) ----------
 export async function seedSampleRecords(adminUid: string): Promise<boolean> {
+  if (await isPostgresBackendActive()) {
+    const res = await authApiFetch<{ seeded: boolean }>('/api/seed', {
+      method: 'POST',
+    });
+    return Boolean(res.seeded);
+  }
+
   const sentinelRef = doc(db, 'meta', 'seed_v1');
   try {
     const existing = await getDoc(sentinelRef);

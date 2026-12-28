@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  teacher
+  student
+}
+
+enum EnrollmentStatus {
+  active
+  probation
+  graduated
+  withdrawn
+}
+
+enum FacultyStatus {
+  active
+  on_leave
+  inactive
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  late
+  excused
+}
+
+enum ExamStatus {
+  draft
+  published
+}
+
+enum FeeCategory {
+  tuition
+  library
+  lab
+  transport
+  exam
+  hostel
+}
+
+enum FeeStatus {
+  pending
+  paid
+  overdue
+  waived
+}
+
+model User {
+  id          String   @id @default(cuid())
+  uid         String   @unique
+  email       String   @unique
+  displayName String
+  role        UserRole @default(student)
+  department  String?
+  phone       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Student {
+  id               String             @id @default(cuid())
+  studentCode      String             @unique
+  fullName         String
+  email            String
+  gradeLevel       String
+  section          String
+  enrollmentStatus EnrollmentStatus   @default(active)
+  guardianName     String             @default("")
+  gpa              Float              @default(0)
+  userUid          String             @default("")
+  createdBy        String
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  attendance       AttendanceRecord[]
+  exams            ExamRecord[]
+  fees             FeeInvoice[]
+
+  @@index([userUid])
+  @@index([enrollmentStatus])
+  @@map("students")
+}
+
+model Teacher {
+  id              String        @id @default(cuid())
+  employeeCode    String        @unique
+  fullName        String
+  email           String
+  department      String
+  specialization  String        @default("")
+  status          FacultyStatus @default(active)
+  assignedClasses Int           @default(0)
+  userUid         String        @default("")
+  createdBy       String
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([userUid])
+  @@map("teachers")
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  courseCode  String   @unique
+  title       String
+  department  String
+  gradeLevel  String
+  section     String
+  teacherName String
+  room        String   @default("")
+  schedule    String   @default("")
+  credits     Float    @default(3)
+  createdBy   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("courses")
+}
+
+model AttendanceRecord {
+  id          String           @id @default(cuid())
+  studentId   String
+  student     Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentName String
+  studentUid  String           @default("")
+  gradeLevel  String
+  section     String
+  date        String
+  status      AttendanceStatus @default(present)
+  note        String           @default("")
+  recordedBy  String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([studentId])
+  @@index([studentUid])
+  @@index([date])
+  @@map("attendance")
+}
+
+model ExamRecord {
+  id          String     @id @default(cuid())
+  studentId   String
+  student     Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentName String
+  studentUid  String     @default("")
+  subject     String
+  examTitle   String
+  term        String
+  score       Float
+  maxScore    Float      @default(100)
+  grade       String
+  examDate    String
+  status      ExamStatus @default(draft)
+  recordedBy  String
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([studentId])
+  @@index([studentUid])
+  @@index([status])
+  @@map("exams")
+}
+
+model FeeInvoice {
+  id            String      @id @default(cuid())
+  invoiceNumber String      @unique
+  studentId     String
+  student       Student     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  studentName   String
+  studentUid    String      @default("")
+  category      FeeCategory @default(tuition)
+  amount        Float
+  dueDate       String
+  status        FeeStatus   @default(pending)
+  notes         String      @default("")
+  createdBy     String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([studentId])
+  @@index([studentUid])
+  @@index([status])
+  @@map("fees")
+}
+
+model MetaFlag {
+  key           String   @id
+  initialized   Boolean  @default(true)
+  initializedBy String
+  createdAt     DateTime @default(now())
+
+  @@map("meta")
+}
