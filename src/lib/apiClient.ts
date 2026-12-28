@@ -10,8 +10,8 @@ export async function isPostgresBackendActive(): Promise<boolean> {
   inflightCheck = fetch('/api/health')
     .then(async (res) => {
       if (!res.ok) return false;
-      const body = (await res.json()) as { postgresConfigured?: boolean };
-      return Boolean(body.postgresConfigured);
+      const body = (await res.json()) as { postgresConfigured?: boolean; schemaReady?: boolean };
+      return Boolean(body.postgresConfigured && body.schemaReady);
     })
     .catch(() => false)
     .then((active) => {

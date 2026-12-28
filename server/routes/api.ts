@@ -1,6 +1,11 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { getPrisma, isPostgresConfigured } from '../lib/prisma.ts';
+import {
+  getPrisma,
+  getSchemaErrorCode,
+  getSchemaStatus,
+  isPostgresConfigured,
+} from '../lib/prisma.ts';
 import {
   BOOTSTRAPPED_ADMIN_EMAIL,
   requireAuth,
@@ -141,9 +146,14 @@ function handleRouteError(res: Parameters<Parameters<typeof apiRouter.get>[1]>[1
 
 // Public health probe (no credentials or internal details exposed)
 apiRouter.get('/health', (_req, res) => {
+  const schemaStatus = getSchemaStatus();
+  const errorCode = getSchemaErrorCode();
   res.json({
     ok: true,
     postgresConfigured: isPostgresConfigured(),
+    schemaStatus,
+    schemaReady: schemaStatus === 'ready',
+    ...(errorCode ? { errorCode } : {}),
   });
 });
 

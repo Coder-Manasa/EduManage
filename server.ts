@@ -3,6 +3,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensurePostgresSchema } from './server/lib/prisma.ts';
 import { apiRouter } from './server/routes/api.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -35,6 +36,7 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`EduManage server running on http://0.0.0.0:${PORT}`);
+    void ensurePostgresSchema();
   });
 }
 
